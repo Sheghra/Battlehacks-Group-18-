@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediHub Hospital - Login / Register</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* All your existing CSS is preserved here */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #1a73e8;
+            --primary-dark: #0d47a1;
+            --secondary: #34a853;
+            --accent: #e8f0fe;
+            --text: #333;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --error: #e53935;
+            --success: #43a047;
+        }
+
+        body {
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .auth-container {
+            display: flex;
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        .auth-left {
+            flex: 1;
+            background: linear-gradient(rgba(26, 115, 232, 0.8), rgba(13, 71, 161, 0.8)), url('https://placehold.co/800x600/1a73e8/ffffff?text=Hospital+Image');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .auth-right {
+            flex: 1;
+            padding: 40px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+            color: white; /* Changed to white for visibility on dark background */
+            margin-right: 10px;
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white; /* Changed to white for visibility on dark background */
+        }
+
+        .logo-text span {
+            color: var(--secondary);
+        }
+
+        .auth-left h1 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+
+        .auth-left p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .features {
+            list-style: none;
+        }
+
+        .features li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .features i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+
+        .form-container {
+            width: 100%;
+        }
+
+        .form-toggle {
+            display: flex;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .toggle-btn {
+            padding: 12px 20px;
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--gray);
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .toggle-btn.active {
+            color: var(--primary);
+        }
+
+        .toggle-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary);
+        }
+
+        .form-title {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .form-subtitle {
+            color: var(--gray);
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        /* Styling for WTForms inputs */
+        input[type="text"], 
+        input[type="password"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        input[type="text"]:focus, 
+        input[type="password"]:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.2);
+            outline: none;
+        }
+
+        .form-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        .message {
+            padding: 12px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .message.error {
+            background-color: #ffebee;
+            color: var(--error);
+        }
+
+        .message.success {
+            background-color: #e8f5e9;
+            color: var(--success);
+        }
+
+        .back-to-home {
+            display: inline-block;
+            margin-top: 20px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .back-to-home:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .auth-container {
+                flex-direction: column;
+            }
+            
+            .auth-left {
+                padding: 30px 20px;
+            }
+            
+            .auth-right {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="auth-container">
+            <div class="auth-left">
+                <div class="logo">
+                    <i class="fas fa-hospital"></i>
+                    <div class="logo-text">Medi<span>Hub</span></div>
+                </div>
+                <h1>Book Your Appointment Easily</h1>
+                <p>Join thousands of patients who trust MediCare Hospital for their healthcare needs. Create an account to book appointments, access medical records, and more.</p>
+                <ul class="features">
+                    <li><i class="fas fa-check-circle"></i> Quick and easy appointment booking</li>
+                    <li><i class="fas fa-check-circle"></i> Access to your medical history</li>
+                    <li><i class="fas fa-check-circle"></i> Secure and private</li>
+                    <li><i class="fas fa-check-circle"></i> Receive reminders for your appointments</li>
+                </ul>
+            </div>
+            <div class="auth-right">
+                
+                <!-- Flash Messages for Errors/Success -->
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="message {% if category == 'error' %}error{% else %}success{% endif %}">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                <div class="form-toggle">
+                    <!-- Links use the Flask route function name to set the active tab -->
+                    <a href="{{ url_for('login') }}" class="toggle-btn {% if request.endpoint == 'login' %}active{% endif %}">Login</a>
+                    <a href="{{ url_for('register') }}" class="toggle-btn {% if request.endpoint == 'register' %}active{% endif %}">Register</a>
+                </div>
+
+                <div class="form-container">
+                    
+                    <!-- Login Form (Visible when accessing /login) -->
+                    {% if request.endpoint == 'login' %}
+                        <!-- The action attribute points to the Flask route that handles the POST request -->
+                        <form method="POST" action="{{ url_for('login') }}" class="form active" id="login-form">
+                            <h2 class="form-title">Welcome Back</h2>
+                            <p class="form-subtitle">Please login to your account</p>
+                            
+                            {{ form.hidden_tag() }} 
+                            
+                            <!-- Displaying WTForm Fields -->
+                            <div class="form-group">
+                                <label class="form-label" for="{{ form.username.id }}">Username</label>
+                                {{ form.username(class="form-input", placeholder="Enter your username") }}
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="{{ form.password.id }}">Password</label>
+                                {{ form.password(class="form-input", placeholder="Enter your password") }}
+                            </div>
+                            
+                            <div class="form-footer">
+                                <!-- Removed remember me checkbox as it's not implemented in FlaskForm yet -->
+                                <a href="#" class="forgot-password">Forgot Password?</a>
+                            </div>
+                            
+                            <!-- The submit button sends data back to the /login route in app.py -->
+                            {{ form.submit(class="btn btn-primary", value="Login") }}
+
+                            <p class="mt-4 text-center text-sm text-gray-600">
+                                Don't have an account? 
+                                <a href="{{ url_for('register') }}" class="font-medium text-indigo-600 hover:text-indigo-500">
+                                    Register here
+                                </a>
+                            </p>
+                        </form>
+                    {% endif %}
+
+
+                    <!-- Registration Form (Visible when accessing /register) -->
+                    {% if request.endpoint == 'register' %}
+                        <!-- The action attribute points to the Flask route that handles the POST request -->
+                        <form method="POST" action="{{ url_for('register') }}" class="form active" id="register-form">
+                            <h2 class="form-title">Create Account</h2>
+                            <p class="form-subtitle">Please fill in your details</p>
+                            
+                            {{ form.hidden_tag() }} 
+
+                            <!-- Display form validation errors for username -->
+                            {% if form.username.errors %}
+                                <div class="message error">{{ form.username.errors[0] }}</div>
+                            {% endif %}
+
+                            <!-- Displaying WTForm Fields -->
+                            <div class="form-group">
+                                <label class="form-label" for="{{ form.username.id }}">Username</label>
+                                {{ form.username(class="form-input", placeholder="Create a username") }}
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="{{ form.password.id }}">Password</label>
+                                {{ form.password(class="form-input", placeholder="Create a password") }}
+                            </div>
+
+                            <!-- The submit button sends data back to the /register route in app.py -->
+                            {{ form.submit(class="btn btn-primary", value="Register") }}
+                            
+                            <p class="mt-4 text-center text-sm text-gray-600">
+                                Already have an account? 
+                                <a href="{{ url_for('login') }}" class="font-medium text-indigo-600 hover:text-indigo-500">
+                                    Sign in here
+                                </a>
+                            </p>
+                        </form>
+                    {% endif %}
+                </div>
+                
+                <a href="{{ url_for('home') }}" class="back-to-home">
+                    <i class="fas fa-arrow-left"></i> Back to Homepage
+                </a>
+            </div>
+        </div>
+    </div>
+    <!-- Removed all conflicting JavaScript -->
+</body>
+</html>
